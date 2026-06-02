@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { Brand } from '../data/brands'
 defineProps<{ brand: Brand; index?: number }>()
+const prettyUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '')
+const igUrl = (handle: string) => `https://www.instagram.com/${handle.replace(/^@/, '')}/`
 </script>
 
 <template>
@@ -10,7 +12,10 @@ defineProps<{ brand: Brand; index?: number }>()
       <span class="brand-card__origin">{{ brand.origin }}</span>
     </div>
     <p class="brand-card__note">{{ brand.note }}</p>
-    <span v-if="brand.ig" class="brand-card__ig num">{{ brand.ig }}</span>
+    <div v-if="brand.ig || brand.web" class="brand-card__meta num">
+      <a v-if="brand.ig" :href="igUrl(brand.ig)" target="_blank" rel="noopener" class="brand-card__ig">{{ brand.ig }}</a>
+      <a v-if="brand.web" :href="brand.web" target="_blank" rel="noopener" class="brand-card__web">{{ prettyUrl(brand.web) }}</a>
+    </div>
   </div>
 </template>
 
@@ -55,9 +60,38 @@ defineProps<{ brand: Brand; index?: number }>()
   margin: 0 !important;
   max-width: none !important;
 }
+.brand-card__meta {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: var(--space-3) !important;
+  margin-top: var(--space-1) !important;
+}
 .brand-card__ig {
   font-size: var(--step--1) !important;
   color: var(--clay-deep) !important;
   letter-spacing: 0.01em !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid transparent !important;
+  white-space: nowrap !important;
+  transition: border-color var(--dur) var(--ease) !important;
+}
+.brand-card__ig:hover {
+  border-bottom-color: var(--clay-line) !important;
+}
+.brand-card__web {
+  font-size: var(--step--1) !important;
+  color: var(--ink-faint) !important;
+  letter-spacing: 0.01em !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid transparent !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease) !important;
+}
+.brand-card__web:hover {
+  color: var(--clay-deep) !important;
+  border-bottom-color: var(--clay-line) !important;
 }
 </style>
