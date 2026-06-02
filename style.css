@@ -1,0 +1,242 @@
+/* =========================================================
+   Quiet-Luxury Ivory Design System — token source of truth
+   All values flow from these custom properties. No hardcoding.
+   ========================================================= */
+
+:root {
+  /* --- Color: ivory gallery --- */
+  --bone: #f5f1ea !important;
+  --bone-2: #efe9df !important;
+  --bone-3: #e7dfd2 !important;
+  --ink: #1a1714 !important;
+  --ink-soft: #5c544b !important;
+  --ink-faint: #8c8275 !important;
+  --line: #ded5c7 !important;
+
+  /* single restrained accent — muted terracotta/bronze */
+  --clay: #a6603d !important;
+  --clay-deep: #7d4226 !important;
+  --clay-soft: rgba(166, 96, 61, 0.1) !important;
+  --clay-line: rgba(166, 96, 61, 0.28) !important;
+
+  /* dark bookend (cover + closing only) */
+  --ink-bg: #16130f !important;
+  --ink-bg-2: #211c16 !important;
+
+  /* --- Type --- */
+  --font-serif: 'Fraunces', 'Cormorant Garamond', serif !important;
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif !important;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace !important;
+
+  /* fluid type scale */
+  --step--1: clamp(0.72rem, 0.69rem + 0.15vw, 0.8rem) !important;
+  --step-0: clamp(0.9rem, 0.86rem + 0.2vw, 1rem) !important;
+  --step-1: clamp(1.1rem, 1rem + 0.4vw, 1.35rem) !important;
+  --step-2: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem) !important;
+  --step-3: clamp(1.9rem, 1.5rem + 1.6vw, 2.8rem) !important;
+  --step-4: clamp(2.6rem, 2rem + 2.6vw, 4rem) !important;
+  --step-5: clamp(3.4rem, 2.4rem + 4vw, 5.6rem) !important;
+  --step-6: clamp(4.2rem, 2.8rem + 5.6vw, 7rem) !important;
+
+  /* tracking + leading */
+  --track-tight: -0.02em !important;
+  --track-tighter: -0.035em !important;
+  --track-wide: 0.18em !important;
+  --track-wider: 0.32em !important;
+  --leading-none: 0.98 !important;
+  --leading-snug: 1.18 !important;
+  --leading-body: 1.62 !important;
+
+  /* --- Rhythm --- */
+  --space-1: 0.35rem !important;
+  --space-2: 0.6rem !important;
+  --space-3: 1rem !important;
+  --space-4: 1.6rem !important;
+  --space-5: 2.4rem !important;
+  --space-6: 3.4rem !important;
+  --space-7: 4.8rem !important;
+  --space-8: 6.4rem !important;
+  --radius: 4px !important;
+  --radius-lg: 10px !important;
+  --measure: 60ch !important;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1) !important;
+  --dur: 0.45s !important;
+}
+
+/* ============ Base canvas ============ */
+.slidev-layout {
+  background-color: var(--bone) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-sans) !important;
+  font-size: var(--step-0) !important;
+  line-height: var(--leading-body) !important;
+  padding: var(--space-7) var(--space-8) !important;
+  letter-spacing: 0.005em !important;
+}
+
+/* dark bookend slides opt in with class "dark-slide" */
+.slidev-layout.dark-slide {
+  background-color: var(--ink-bg) !important;
+  color: var(--bone) !important;
+}
+.slidev-layout.dark-slide .eyebrow { color: var(--clay) !important; }
+.slidev-layout.dark-slide hr { border-color: rgba(245, 241, 234, 0.16) !important; }
+
+/* ============ Typography ============ */
+.slidev-layout h1 {
+  font-family: var(--font-serif) !important;
+  font-weight: 380 !important;
+  font-size: var(--step-4) !important;
+  line-height: var(--leading-none) !important;
+  letter-spacing: var(--track-tighter) !important;
+  margin: 0 0 var(--space-4) !important;
+}
+.slidev-layout h2 {
+  font-family: var(--font-serif) !important;
+  font-weight: 400 !important;
+  font-size: var(--step-2) !important;
+  line-height: var(--leading-snug) !important;
+  letter-spacing: var(--track-tight) !important;
+  margin: 0 0 var(--space-3) !important;
+}
+.slidev-layout h3 {
+  font-family: var(--font-sans) !important;
+  font-weight: 500 !important;
+  font-size: var(--step-1) !important;
+  letter-spacing: var(--track-tight) !important;
+  margin: 0 0 var(--space-2) !important;
+}
+.slidev-layout p { max-width: var(--measure) !important; margin: 0 0 var(--space-3) !important; }
+.slidev-layout strong { font-weight: 600 !important; color: var(--ink) !important; }
+.slidev-layout em {
+  font-style: normal !important;
+  color: var(--clay-deep) !important;
+  font-family: var(--font-serif) !important;
+  font-size: 1.06em !important;
+}
+.slidev-layout a { color: var(--clay-deep) !important; text-decoration: none !important; border-bottom: 1px solid var(--clay-line) !important; }
+.slidev-layout li { margin-bottom: var(--space-2) !important; }
+
+/* numerals always mono */
+.num, .slidev-layout .num { font-family: var(--font-mono) !important; font-feature-settings: 'tnum' !important; letter-spacing: -0.01em !important; }
+
+/* ============ Shared editorial atoms ============ */
+.eyebrow {
+  font-family: var(--font-mono) !important;
+  font-size: var(--step--1) !important;
+  letter-spacing: var(--track-wide) !important;
+  text-transform: uppercase !important;
+  color: var(--clay-deep) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: var(--space-2) !important;
+}
+.eyebrow::before {
+  content: '' !important;
+  width: 1.6rem !important;
+  height: 1px !important;
+  background: var(--clay) !important;
+  display: inline-block !important;
+}
+
+.lede {
+  font-family: var(--font-serif) !important;
+  font-weight: 350 !important;
+  font-size: var(--step-2) !important;
+  line-height: var(--leading-snug) !important;
+  letter-spacing: var(--track-tight) !important;
+  color: var(--ink) !important;
+  max-width: 22ch !important;
+}
+
+.subtle { color: var(--ink-soft) !important; }
+.faint { color: var(--ink-faint) !important; }
+
+hr { border: none !important; border-top: 1px solid var(--line) !important; margin: var(--space-4) 0 !important; }
+
+/* utility: divided list rows (cards omitted in favor of lines) */
+.rows > * {
+  padding: var(--space-3) 0 !important;
+  border-top: 1px solid var(--line) !important;
+}
+.rows > *:last-child { border-bottom: 1px solid var(--line) !important; }
+
+::selection { background: var(--clay) !important; color: var(--bone) !important; }
+
+/* ============ Slide layout helpers (keep slides.md thin) ============ */
+.slidev-layout.cover,
+.slidev-layout.closing {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+.cover h1 { font-size: var(--step-6) !important; font-weight: 340 !important; margin: var(--space-4) 0 !important; max-width: 16ch !important; }
+.cover__sub { font-size: var(--step-1) !important; color: rgba(245, 241, 234, 0.66) !important; max-width: 46ch !important; font-weight: 300 !important; }
+.cover__meta {
+  display: flex !important; gap: var(--space-5) !important; margin-top: var(--space-6) !important;
+  font-size: var(--step--1) !important; letter-spacing: var(--track-wide) !important;
+  text-transform: uppercase !important; color: rgba(245, 241, 234, 0.5) !important;
+}
+
+.statement {
+  font-family: var(--font-serif) !important;
+  font-weight: 300 !important;
+  font-size: var(--step-5) !important;
+  line-height: 1.04 !important;
+  letter-spacing: var(--track-tighter) !important;
+  max-width: 18ch !important;
+  margin: var(--space-4) 0 !important;
+}
+.statement em { font-size: 1em !important; }
+
+/* generic two-column split with editorial gutter */
+.split {
+  display: grid !important;
+  grid-template-columns: var(--split-cols, 1fr 1fr) !important;
+  gap: var(--space-7) !important;
+  align-items: start !important;
+}
+@media (max-width: 860px) {
+  .split { grid-template-columns: 1fr !important; gap: var(--space-4) !important; }
+}
+
+.slide-head { margin-bottom: var(--space-4) !important; }
+.slide-head h1, .slide-head h2 { margin-bottom: var(--space-2) !important; }
+
+/* a tall full-bleed content slide (map) needs the layout to be a column */
+.slidev-layout.fill { display: flex !important; flex-direction: column !important; }
+.slidev-layout.fill .fill-body { flex: 1 !important; min-height: 0 !important; }
+
+/* numbered code list (the 5 brand-world codes / next steps) */
+.code-list { counter-reset: c !important; }
+.code-list > * {
+  display: grid !important;
+  grid-template-columns: 2.4rem 1fr !important;
+  gap: var(--space-3) !important;
+  padding: var(--space-3) 0 !important;
+  border-top: 1px solid var(--line) !important;
+  align-items: start !important;
+}
+.code-list > *:last-child { border-bottom: 1px solid var(--line) !important; }
+.code-list > *::before {
+  counter-increment: c !important;
+  content: counter(c, decimal-leading-zero) !important;
+  font-family: var(--font-mono) !important;
+  font-size: var(--step--1) !important;
+  color: var(--clay-deep) !important;
+  padding-top: 0.25rem !important;
+}
+.code-list h3 { margin: 0 0 0.2rem !important; font-size: var(--step-1) !important; }
+.code-list p { margin: 0 !important; font-size: var(--step--1) !important; color: var(--ink-soft) !important; line-height: 1.5 !important; max-width: 64ch !important; }
+
+.tag {
+  display: inline-block !important;
+  font-family: var(--font-mono) !important;
+  font-size: var(--step--1) !important;
+  letter-spacing: 0.04em !important;
+  color: var(--clay-deep) !important;
+  border: 1px solid var(--clay-line) !important;
+  border-radius: 999px !important;
+  padding: 0.15rem 0.7rem !important;
+}
