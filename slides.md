@@ -328,17 +328,17 @@ class: dark-slide
 
 <div>
 <span class="tag">Group A</span>
-<p style="color: rgba(245,241,234,0.7); margin-top: var(--space-3)"><strong style="color: var(--bone)">The lane we live in.</strong> Modern, design-led, homegrown Arabian houses that feel premium at an attainable price. Kayali & Laverne are the exemplars.</p>
+<p style="color: rgba(245,241,234,0.7); margin-top: var(--space-3)"><strong style="color: white !important">The lane we live in.</strong> Modern, design-led, homegrown Arabian houses that feel premium at an attainable price. Kayali & Laverne are the exemplars.</p>
 </div>
 
 <div>
 <span class="tag">Group B</span>
-<p style="color: rgba(245,241,234,0.7); margin-top: var(--space-3)"><strong style="color: var(--bone)">The direct comparables.</strong> UAE houses at the same ≈ AED 350 "niche quality, accessible price" position. The set to study hardest.</p>
+<p><strong style="color:white !important">The direct comparables.</strong> UAE houses at the same ≈ AED 350 "niche quality, accessible price" position. The set to study hardest.</p>
 </div>
 
 <div>
 <span class="tag">Group C</span>
-<p style="color: rgba(245,241,234,0.7); margin-top: var(--space-3)"><strong style="color: var(--bone)">The craft ceiling.</strong> Western houses and local-region luxury — references for bottle design, finish and prestige storytelling.</p>
+<p style="margin-top: var(--space-3)"><strong style="color: white !important">The craft ceiling.</strong> Western houses and local-region luxury — references for bottle design, finish and prestige storytelling.</p>
 </div>
 
 </div>
